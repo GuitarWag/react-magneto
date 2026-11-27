@@ -25,7 +25,7 @@ library deliberately does not snap.
 ## Install
 
 ```bash
-npm i react-magneto
+bun add react-magneto
 ```
 
 `react` and `react-dom` (>=18) are peer dependencies.
@@ -170,14 +170,14 @@ Ref handle: `getLayout()`, `bringToFront(id?)`, `sendToBack(id?)`, `bringForward
 ## Develop
 
 ```bash
-npm install
-npm test           # vitest (happy-dom)
-npm run test:watch # vitest in watch mode
-npm run test:cov   # vitest with coverage thresholds
-npm run lint       # biome
-npm run typecheck  # tsc --noEmit
-npm run build      # tsup -> dist
-cd example && npm install && npm run dev   # the playground
+bun install
+bun run test       # vitest (happy-dom)
+bun run test:watch # vitest in watch mode
+bun run test:cov   # vitest with coverage thresholds
+bun run lint       # biome
+bun run typecheck  # tsc --noEmit
+bun run build      # tsup -> dist
+cd example && bun install && bun run dev   # the playground
 ```
 
 The playground lives in `example/` and consumes the library source directly, so a change shows

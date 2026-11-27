@@ -9,22 +9,24 @@ GitHub Pages.
 ## Commands
 
 ```bash
-npm test                              # vitest run (happy-dom)
-npm run test:watch
-npm run test:cov                      # coverage thresholds: lines/functions/statements 98, branches 95
-npm run lint                          # biome check .
-npm run format                        # biome check --write .
-npm run typecheck                     # tsc --noEmit
-npm run build                         # tsup -> dist (esm + cjs + .d.ts)
+bun run test                          # vitest run (happy-dom)
+bun run test:watch
+bun run test:cov                      # coverage thresholds: lines/functions/statements 98, branches 95
+bun run lint                          # biome check .
+bun run format                        # biome check --write .
+bun run typecheck                     # tsc --noEmit
+bun run build                         # tsup -> dist (esm + cjs + .d.ts)
 
-npx vitest run src/zorder.test.ts     # one file
-npx vitest run -t 'bringForward'      # one test/describe by name
+bunx vitest run src/zorder.test.ts    # one file
+bunx vitest run -t 'bringForward'     # one test/describe by name
 
-cd example && npm install && npm run dev   # playground, consumes ../src directly
+cd example && bun install && bun run dev   # playground, consumes ../src directly
 ```
 
 CI runs lint, typecheck, `test:cov`, the library build, then the example build — a break in the
-public API surfaces as an example build failure. Releases: bump `version`, publish a GitHub
+public API surfaces as an example build failure. CI also runs `bun audit` and a Trivy filesystem
+scan (CRITICAL/HIGH). The Trivy action is pinned to a commit, not a tag: Trivy was compromised
+through its tags in March 2026; re-check provenance before moving to a new tag. Releases: bump `version`, publish a GitHub
 Release tagged `v<version>`; the workflow asserts tag == package.json version.
 
 ## Architecture

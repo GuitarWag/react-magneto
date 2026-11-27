@@ -23,13 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm ci
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile
         working-directory: example
       # A project site is served from /<repo>/, so the bundle needs that base.
-      - run: npm run build
+      - run: bun run build
         working-directory: example
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
